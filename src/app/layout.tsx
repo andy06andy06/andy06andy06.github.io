@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Unbounded } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 
-const inter = Inter({
+const unbounded = Unbounded({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["500", "700"],
+  variable: "--font-unbounded",
 });
 
 export const metadata: Metadata = {
@@ -19,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body suppressHydrationWarning className={`${inter.variable} antialiased overflow-hidden h-screen w-screen bg-transparent`}>
+      <body suppressHydrationWarning className={`${GeistSans.variable} ${unbounded.variable} font-sans antialiased overflow-hidden`}>
         {children}
       </body>
     </html>

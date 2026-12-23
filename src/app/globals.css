@@ -1,40 +1,45 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-geist-sans), Arial, sans-serif;
+  --font-display: var(--font-unbounded), Verdana, sans-serif;
+}
+
+/* Black chrome palette */
 @theme {
-  --font-sans: var(--font-inter);
+  --color-ink: #08090a;
+  --color-bar: #0f1113;
+  --color-panel: #121416;
+  --color-raised: #1a1d20;
+  --color-chip: #23272b;
+  --color-active: #363b40;
+  --color-line: #2a2e32;
+  --color-edge: #3a3f44;
+  --color-bright: #f1f3f4;
+  --color-silver: #dfe3e6;
+  --color-body: #b9bfc5;
+  --color-dim: #9299a0;
 }
 
 :root {
-  --background: #fdf6e3; /* Light beige for a clean slate */
-  --foreground: #111827; /* Dark text */
-  --win-bg: #ffffff;
-  
-  /* Vibrant Colors */
-  --primary-pink: #f472b6;
-  --primary-yellow: #fde047;
-  --primary-cyan: #2dd4bf;
-  --primary-purple: #c084fc;
+  color-scheme: dark;
 }
 
 body {
-  background-color: var(--background);
-  background-image: linear-gradient(var(--primary-cyan) 1px, transparent 1px),
-    linear-gradient(90deg, var(--primary-cyan) 1px, transparent 1px);
-  background-size: 40px 40px;
-  background-position: -1px -1px;
-  color: var(--foreground);
+  background-color: var(--color-ink);
+  color: var(--color-silver);
 }
 
-/* Custom scrollbar for brutalist feel */
-::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
+button {
+  cursor: pointer;
 }
-::-webkit-scrollbar-track {
-  background: var(--win-bg);
-  border-left: 2px solid #000;
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
-::-webkit-scrollbar-thumb {
-  background: #000;
-  border: 2px solid var(--win-bg);
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4a5056 transparent;
 }

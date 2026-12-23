@@ -1,27 +1,17 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Wifi, Battery, Volume2, Menu } from 'lucide-react';
-import { clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { LucideIcon } from 'lucide-react';
 
 interface TaskbarProps {
-    apps: Array<{ id: string; name: string; icon: React.ElementType; color: string }>;
-    openWindows: string[];
+    // Apps with an open window
+    apps: Array<{ id: string; name: string; icon: LucideIcon }>;
     activeWindow: string | null;
-    minimizedWindows: string[];
     onWindowClick: (id: string) => void;
     onStartClick: () => void;
 }
 
-export default function Taskbar({
-    apps,
-    openWindows,
-    activeWindow,
-    minimizedWindows,
-    onWindowClick,
-    onStartClick
-}: TaskbarProps) {
+export default function Taskbar({ apps, activeWindow, onWindowClick, onStartClick }: TaskbarProps) {
     const [time, setTime] = useState<Date | null>(null);
 
     useEffect(() => {
@@ -30,60 +20,43 @@ export default function Taskbar({
         return () => clearInterval(interval);
     }, []);
 
+    // Keep the background slightly translucent: under a fully opaque bar, Chromium culls the
+    // covered strip of the WebGL canvas from the wrong (top) edge
     return (
-        <div className="absolute bottom-0 left-0 w-full h-12 bg-white border-t-4 border-black flex items-center justify-between px-2 z-50 overflow-x-auto no-scrollbar">
-            <div className="flex items-center gap-2 h-full py-1">
-                {/* Start Button */}
-                <button 
+        <nav
+            aria-label="Taskbar"
+            className="absolute inset-x-0 bottom-0 z-50 h-16 px-4 flex items-center justify-between gap-3 bg-bar/95 border-t border-line"
+        >
+            <div className="flex items-center gap-2 min-w-0 overflow-x-auto p-1">
+                <button
+                    type="button"
                     onClick={onStartClick}
-                    className="h-full px-4 bg-[var(--primary-yellow)] border-2 border-black border-b-[4px] border-r-[4px] font-bold active:border-b-2 active:border-r-2 active:translate-y-[2px] active:translate-x-[2px] transition-all flex items-center gap-2 shrink-0"
+                    className="h-11 px-[22px] rounded-full bg-silver hover:bg-white text-ink text-[15px] font-semibold shrink-0 transition-colors"
                 >
-                    <Menu size={16} />
-                    <span>START</span>
+                    Start
                 </button>
-                {/* Separator */}
-                <div className="w-0.5 h-8 bg-black/20 mx-1 shrink-0"></div>
-                
-                {/* Open Windows */}
-                <div className="flex items-center gap-2 h-full">
-                    {openWindows.map((windowId) => {
-                        const app = apps.find(a => a.id === windowId);
-                        if (!app) return null;
-                        const Icon = app.icon;
-                        const isActive = activeWindow === windowId;
-                        const isMinimized = minimizedWindows.includes(windowId);
 
-                        return (
-                            <button
-                                key={windowId}
-                                onClick={() => onWindowClick(windowId)}
-                                className={twMerge(
-                                    clsx(
-                                        "h-full px-3 flex items-center gap-2 border-2 border-black font-bold text-sm min-w-[120px] max-w-[160px] truncate shrink-0 transition-all",
-                                        isActive && !isMinimized
-                                            ? "bg-gray-200 border-t-[3px] border-l-[3px] translate-y-[1px] translate-x-[1px]"
-                                            : "bg-white border-b-[3px] border-r-[3px] hover:bg-gray-50 active:border-b-2 active:border-r-2 active:translate-y-[1px] active:translate-x-[1px]"
-                                    )
-                                )}
-                            >
-                                <Icon size={14} className="shrink-0" style={{ color: app.color }} />
-                                <span className="truncate">{app.name}</span>
-                            </button>
-                        );
-                    })}
-                </div>
+                {apps.map(({ id, name, icon: Icon }) => {
+                    const isActive = activeWindow === id;
+                    return (
+                        <button
+                            key={id}
+                            type="button"
+                            aria-label={name}
+                            aria-pressed={isActive}
+                            onClick={() => onWindowClick(id)}
+                            className={`h-11 px-4 rounded-full flex items-center gap-[9px] text-sm font-medium shrink-0 transition-colors ${isActive ? 'bg-active text-white' : 'bg-raised text-body hover:bg-chip hover:text-white'}`}
+                        >
+                            <Icon size={16} aria-hidden="true" />
+                            <span className="hidden md:inline">{name}</span>
+                        </button>
+                    );
+                })}
             </div>
 
-            <div className="flex items-center gap-4 h-full pr-2 shrink-0">
-                <div className="hidden md:flex items-center gap-3">
-                    <Wifi size={16} className="text-black" />
-                    <Volume2 size={16} className="text-black" />
-                    <Battery size={16} className="text-black" />
-                </div>
-                <div className="font-bold border-l-2 border-black/20 pl-4 h-8 flex items-center">
-                    {time ? time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '••:••'}
-                </div>
-            </div>
-        </div>
+            <span className="pr-2 text-[15px] font-medium tabular-nums whitespace-nowrap">
+                {time ? time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '••:••'}
+            </span>
+        </nav>
     );
 }
