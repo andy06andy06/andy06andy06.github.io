@@ -19,7 +19,7 @@ export default function Projects() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label={`${project.title} on GitHub`}
-                                    className="size-11 -my-2.5 flex items-center justify-center shrink-0 rounded-xl text-body hover:bg-chip hover:text-white transition-colors"
+                                    className="size-11 -my-2.5 flex items-center justify-center shrink-0 rounded-xl text-body hover:bg-white/10 hover:text-white transition-colors"
                                 >
                                     <Github size={18} aria-hidden="true" />
                                 </a>

@@ -8,7 +8,8 @@ interface TaskbarProps {
     apps: Array<{ id: string; name: string; icon: LucideIcon }>;
     activeWindow: string | null;
     onWindowClick: (id: string) => void;
-    onStartClick: () => void;
+    // Receives the centre of the button in viewport coordinates
+    onStartClick: (x: number, y: number) => void;
 }
 
 export default function Taskbar({ apps, activeWindow, onWindowClick, onStartClick }: TaskbarProps) {
@@ -20,18 +21,21 @@ export default function Taskbar({ apps, activeWindow, onWindowClick, onStartClic
         return () => clearInterval(interval);
     }, []);
 
-    // Keep the background slightly translucent: under a fully opaque bar, Chromium culls the
-    // covered strip of the WebGL canvas from the wrong (top) edge
+    // Keep this translucent: under a fully opaque bar, Chromium culls the covered strip of
+    // the WebGL canvas from the wrong (top) edge
     return (
         <nav
             aria-label="Taskbar"
-            className="absolute inset-x-0 bottom-0 z-50 h-16 px-4 flex items-center justify-between gap-3 bg-bar/95 border-t border-line"
+            className="glass glass-bar absolute inset-x-3 bottom-3 md:inset-x-4 z-50 h-16 px-1.5 flex items-center justify-between gap-3 rounded-full"
         >
-            <div className="flex items-center gap-2 min-w-0 overflow-x-auto p-1">
+            <div className="flex items-center gap-2 min-w-0 overflow-x-auto p-1 rounded-full">
                 <button
                     type="button"
-                    onClick={onStartClick}
-                    className="h-11 px-[22px] rounded-full bg-silver hover:bg-white text-ink text-[15px] font-semibold shrink-0 transition-colors"
+                    onClick={(e) => {
+                        const box = e.currentTarget.getBoundingClientRect();
+                        onStartClick(box.left + box.width / 2, box.top + box.height / 2);
+                    }}
+                    className="h-11 px-[22px] rounded-full bg-white/90 hover:bg-white text-ink text-[15px] font-semibold shrink-0 transition-colors"
                 >
                     Start
                 </button>
@@ -45,7 +49,7 @@ export default function Taskbar({ apps, activeWindow, onWindowClick, onStartClic
                             aria-label={name}
                             aria-pressed={isActive}
                             onClick={() => onWindowClick(id)}
-                            className={`h-11 px-4 rounded-full flex items-center gap-[9px] text-sm font-medium shrink-0 transition-colors ${isActive ? 'bg-active text-white' : 'bg-raised text-body hover:bg-chip hover:text-white'}`}
+                            className={`h-11 px-4 rounded-full flex items-center gap-[9px] text-sm font-medium shrink-0 transition-colors ${isActive ? 'bg-white/20 text-white' : 'text-body hover:bg-white/10 hover:text-white'}`}
                         >
                             <Icon size={16} aria-hidden="true" />
                             <span className="hidden md:inline">{name}</span>
@@ -54,7 +58,7 @@ export default function Taskbar({ apps, activeWindow, onWindowClick, onStartClic
                 })}
             </div>
 
-            <span className="pr-2 text-[15px] font-medium tabular-nums whitespace-nowrap">
+            <span className="pr-4 text-[15px] font-medium tabular-nums whitespace-nowrap">
                 {time ? time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '••:••'}
             </span>
         </nav>

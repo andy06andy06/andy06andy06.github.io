@@ -10,7 +10,7 @@ export default function Skills() {
                     <Row key={index} label={category.title}>
                         <div className="flex flex-wrap gap-2">
                             {category.skills.map((skill) => (
-                                <span key={skill} className="px-3 py-[5px] rounded-full bg-chip text-sm leading-[1.4] text-[#e3e6e8]">
+                                <span key={skill} className="px-3 py-[5px] rounded-full bg-white/10 text-sm leading-[1.4] text-[#e3e6e8]">
                                     {skill}
                                 </span>
                             ))}
