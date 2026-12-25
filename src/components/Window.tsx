@@ -85,7 +85,7 @@ export default function Window({
             if (!el) return;
             const isMobile = window.innerWidth < 768;
             const roomX = window.innerWidth - el.offsetWidth - 16;
-            const roomY = window.innerHeight - el.offsetHeight - 80; // taskbar plus margin
+            const roomY = window.innerHeight - el.offsetHeight - 104; // taskbar plus margins
             setPosition(isMobile
                 ? { x: 12, y: 12 }
                 : { x: Math.max(16, Math.min(defaultX, roomX)), y: Math.max(16, Math.min(defaultY, roomY)) });
@@ -123,14 +123,14 @@ export default function Window({
             dragMomentum={false}
             dragConstraints={dragBounds}
             dragElastic={0}
-            // The liquid metal pours into the frame first, then the content fades in over it
+            // The clear glass rim grows out of the button first, then the content fades in
             initial={{ opacity: 0 }}
             animate={{ opacity: isMinimized ? 0 : 1 }}
             transition={isMinimized ? { duration: 0 } : { duration: 0.34, delay: 0.1 }}
             onPointerDown={() => {
                 if (!isActive) onBringToFront(id);
             }}
-            className={`absolute flex-col bg-panel rounded-[18px] overflow-hidden outline-none shadow-[0_0_0_1px_var(--color-edge),0_30px_80px_rgba(0,0,0,0.6)] w-[calc(100vw-24px)] h-[calc(100dvh-88px)] md:max-w-[calc(100vw-32px)] md:max-h-[calc(100dvh-96px)] ${isMinimized ? 'hidden' : 'flex'} ${className ?? ''}`}
+            className={`glass absolute flex-col rounded-[18px] overflow-hidden outline-none w-[calc(100vw-24px)] h-[calc(100dvh-112px)] md:max-w-[calc(100vw-32px)] md:max-h-[calc(100dvh-124px)] ${isMinimized ? 'hidden' : 'flex'} ${className ?? ''}`}
             style={{
                 left: position.x,
                 top: position.y,
@@ -142,7 +142,7 @@ export default function Window({
         >
             {/* Title Bar */}
             <div
-                className="flex items-center justify-between h-[52px] shrink-0 pl-[22px] pr-1.5 bg-raised cursor-grab active:cursor-grabbing select-none"
+                className="flex items-center justify-between h-[52px] shrink-0 pl-[22px] pr-1.5 cursor-grab active:cursor-grabbing select-none"
                 style={{ touchAction: 'none' }}
                 onPointerDown={(e) => dragControls.start(e)}
             >
@@ -152,7 +152,7 @@ export default function Window({
                     <button
                         type="button"
                         aria-label={`Minimize ${title}`}
-                        className="size-11 flex items-center justify-center rounded-xl text-[#c6cbd0] hover:bg-line hover:text-white transition-colors focus-visible:-outline-offset-4"
+                        className="size-11 flex items-center justify-center rounded-xl text-[#c6cbd0] hover:bg-white/10 hover:text-white transition-colors focus-visible:-outline-offset-4"
                         onClick={() => onMinimize(id)}
                     >
                         <Minus size={18} aria-hidden="true" />
@@ -160,7 +160,7 @@ export default function Window({
                     <button
                         type="button"
                         aria-label={`Close ${title}`}
-                        className="size-11 flex items-center justify-center rounded-xl text-[#c6cbd0] hover:bg-line hover:text-white transition-colors focus-visible:-outline-offset-4"
+                        className="size-11 flex items-center justify-center rounded-xl text-[#c6cbd0] hover:bg-white/10 hover:text-white transition-colors focus-visible:-outline-offset-4"
                         onClick={() => onClose(id)}
                     >
                         <X size={18} aria-hidden="true" />

@@ -5,20 +5,13 @@
   --font-display: var(--font-unbounded), Verdana, sans-serif;
 }
 
-/* Black chrome palette */
 @theme {
   --color-ink: #08090a;
-  --color-bar: #0f1113;
-  --color-panel: #121416;
-  --color-raised: #1a1d20;
-  --color-chip: #23272b;
-  --color-active: #363b40;
-  --color-line: #2a2e32;
-  --color-edge: #3a3f44;
-  --color-bright: #f1f3f4;
+  --color-line: rgb(255 255 255 / 0.13);
+  --color-bright: #f5f7f8;
   --color-silver: #dfe3e6;
-  --color-body: #b9bfc5;
-  --color-dim: #9299a0;
+  --color-body: #cdd2d7;
+  --color-dim: #aeb5bb;
 }
 
 :root {
@@ -42,4 +35,30 @@ button {
 * {
   scrollbar-width: thin;
   scrollbar-color: #4a5056 transparent;
+}
+
+/* Frosted liquid glass: blurs what is behind it, with a lit upper-left and lower-right edge */
+.glass {
+  background: rgb(17 19 22 / 0.62);
+  backdrop-filter: blur(28px) saturate(1.5);
+  box-shadow:
+    inset 1px 1px 0 rgb(255 255 255 / 0.28),
+    inset -1px -1px 0 rgb(255 255 255 / 0.14),
+    0 24px 70px rgb(0 0 0 / 0.45);
+}
+
+.glass-bar {
+  background: rgb(38 42 47 / 0.45);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -1px 0 rgb(255 255 255 / 0.12),
+    0 10px 36px rgb(0 0 0 / 0.4);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-bar {
+    background: rgb(17 19 22 / 0.98);
+    backdrop-filter: none;
+  }
 }

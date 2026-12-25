@@ -1,23 +1,23 @@
 'use client';
 
 import { useEffect, useRef, type RefObject } from 'react';
-import { createLiquidMetal, type LiquidMetal } from '@/lib/liquidMetal';
+import { createLiquidGlass, type LiquidGlass } from '@/lib/liquidGlass';
 
-interface MetalCanvasProps {
+interface GlassCanvasProps {
     rootRef: RefObject<HTMLElement>;
     // Called with the running renderer, or null when there is none to show
-    onChange: (metal: LiquidMetal | null) => void;
+    onChange: (glass: LiquidGlass | null) => void;
 }
 
-export default function MetalCanvas({ rootRef, onChange }: MetalCanvasProps) {
+export default function GlassCanvas({ rootRef, onChange }: GlassCanvasProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
     useEffect(() => {
         if (!rootRef.current || !canvasRef.current) return;
-        const metal = createLiquidMetal(rootRef.current, canvasRef.current, () => onChange(null));
-        onChange(metal);
+        const glass = createLiquidGlass(rootRef.current, canvasRef.current, () => onChange(null));
+        onChange(glass);
         return () => {
-            metal?.destroy();
+            glass?.destroy();
             onChange(null);
         };
     }, [rootRef, onChange]);

@@ -8,8 +8,8 @@ import Taskbar from '@/components/Taskbar';
 import DesktopIcon from '@/components/DesktopIcon';
 import Window from '@/components/Window';
 import ClickSound from '@/components/ClickSound';
-import MetalCanvas from '@/components/MetalCanvas';
-import type { LiquidMetal } from '@/lib/liquidMetal';
+import GlassCanvas from '@/components/GlassCanvas';
+import type { LiquidGlass } from '@/lib/liquidGlass';
 import About from '@/components/About';
 import Projects from '@/components/Projects';
 import Skills from '@/components/Skills';
@@ -30,15 +30,15 @@ export default function Home() {
   // Open windows from back to front
   const [stack, setStack] = useState<string[]>([]);
   const [minimized, setMinimized] = useState<string[]>([]);
-  const [hasMetal, setHasMetal] = useState(false);
+  const [hasGlass, setHasGlass] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
-  const metalRef = useRef<LiquidMetal | null>(null);
+  const glassRef = useRef<LiquidGlass | null>(null);
 
   const activeWindow = stack.filter((id) => !minimized.includes(id)).pop() ?? null;
 
-  const handleMetal = useCallback((metal: LiquidMetal | null) => {
-    metalRef.current = metal;
-    setHasMetal(metal !== null);
+  const handleGlass = useCallback((glass: LiquidGlass | null) => {
+    glassRef.current = glass;
+    setHasGlass(glass !== null);
   }, []);
 
   const showWindow = (id: string) => {
@@ -65,17 +65,16 @@ export default function Home() {
   return (
     <main ref={rootRef} className="relative w-full h-dvh overflow-clip bg-ink select-none">
       <ClickSound />
-      <MetalCanvas rootRef={rootRef} onChange={handleMetal} />
+      <GlassCanvas rootRef={rootRef} onChange={handleGlass} />
 
-      {/* Desktop: headline and app drops. The metal behind them follows these elements */}
+      {/* Desktop: headline and app buttons. The canvas behind draws them in metal and glass */}
       <div
-        data-metal-hero
-        className="absolute inset-x-0 top-0 bottom-16 flex flex-col justify-center-safe gap-9 md:gap-[clamp(32px,9vh,84px)] overflow-y-auto px-5 pt-9 pb-6 md:px-16 md:pt-10 md:pb-8"
+        className="absolute inset-x-0 top-0 bottom-[88px] flex flex-col justify-center-safe gap-9 md:gap-[clamp(32px,9vh,84px)] overflow-y-auto px-5 pt-9 pb-6 md:px-16 md:pt-10 md:pb-8"
       >
         <div className="flex flex-col gap-[18px]">
           <h1
             data-metal-text
-            className={`font-display font-bold leading-[1.12] tracking-[-0.02em] text-[14.6vw] md:text-[calc((100vw-128px)*0.0935)] md:whitespace-nowrap ${hasMetal ? 'text-transparent' : 'text-silver'}`}
+            className={`font-display font-bold leading-[1.12] tracking-[-0.02em] text-[14.6vw] md:text-[calc((100vw-128px)*0.0935)] md:whitespace-nowrap ${hasGlass ? 'text-transparent' : 'text-silver'}`}
           >
             {profile.name}
           </h1>
@@ -90,7 +89,7 @@ export default function Home() {
               name={app.name}
               subtitle={app.subtitle}
               icon={app.icon}
-              hasMetal={hasMetal}
+              hasGlass={hasGlass}
               onClick={showWindow}
             />
           ))}
@@ -120,7 +119,7 @@ export default function Home() {
         apps={apps.filter((app) => stack.includes(app.id))}
         activeWindow={activeWindow}
         onWindowClick={handleTaskbarClick}
-        onStartClick={() => metalRef.current?.pour()}
+        onStartClick={(x, y) => glassRef.current?.ripple(x, y)}
       />
     </main>
   );

@@ -5,12 +5,12 @@ interface DesktopIconProps {
     name: string;
     subtitle: string;
     icon: LucideIcon;
-    // Without the metal canvas the drop draws its own plain disc
-    hasMetal: boolean;
+    // Without the canvas the button draws its own plain glass disc
+    hasGlass: boolean;
     onClick: (id: string) => void;
 }
 
-export default function DesktopIcon({ id, name, subtitle, icon: Icon, hasMetal, onClick }: DesktopIconProps) {
+export default function DesktopIcon({ id, name, subtitle, icon: Icon, hasGlass, onClick }: DesktopIconProps) {
     return (
         <button
             type="button"
@@ -20,7 +20,7 @@ export default function DesktopIcon({ id, name, subtitle, icon: Icon, hasMetal, 
         >
             <span
                 data-drop
-                className={`flex items-center justify-center rounded-full size-24 md:size-[clamp(96px,11.4vw,164px)] text-white ${hasMetal ? '' : 'bg-raised border border-silver'}`}
+                className={`flex items-center justify-center rounded-full size-24 md:size-[clamp(96px,11.4vw,164px)] text-white ${hasGlass ? '' : 'bg-white/10 border border-white/40'}`}
             >
                 <Icon size={42} strokeWidth={1.75} aria-hidden="true" />
             </span>

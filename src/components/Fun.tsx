@@ -16,7 +16,7 @@ export default function Fun() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-x-[18px] gap-y-[22px]">
                 {interests.map((interest, index) => (
                     <div key={index} className="flex flex-col gap-2.5 first:md:col-span-3">
-                        <div className={`relative overflow-hidden rounded-[14px] bg-chip ${index === 0 ? 'aspect-[16/7]' : 'aspect-[4/3]'}`}>
+                        <div className={`relative overflow-hidden rounded-[14px] bg-white/10 ${index === 0 ? 'aspect-[16/7]' : 'aspect-[4/3]'}`}>
                             {interest.image && (
                                 <Image src={interest.image} alt={interest.name} fill draggable={false} className="object-cover" />
                             )}
